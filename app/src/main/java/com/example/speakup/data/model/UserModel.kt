@@ -1,5 +1,8 @@
 package com.example.speakup.data.model
 
+import androidx.compose.ui.layout.ContentScale
+import com.example.speakup.R
+
 enum class UserLevel { BEGINNER, INTERMEDIATE, ADVANCED }
 
 data class UserModel(
@@ -16,11 +19,17 @@ data class UserModel(
             UserLevel.ADVANCED -> "고급"
         }
 
-    val levelEmoji: String
+    val levelImageRes: Int
         get() = when (level) {
-            UserLevel.BEGINNER -> "🌱"
-            UserLevel.INTERMEDIATE -> "📚"
-            UserLevel.ADVANCED -> "🚀"
+            UserLevel.BEGINNER -> R.drawable.image_first
+            UserLevel.INTERMEDIATE -> R.drawable.image_middle
+            UserLevel.ADVANCED -> R.drawable.image_high
+        }
+
+    val levelContentScale: ContentScale
+        get() = when (level) {
+            UserLevel.ADVANCED -> ContentScale.Fit
+            else -> ContentScale.Crop
         }
 
     val levelColor: Long

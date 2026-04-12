@@ -47,9 +47,7 @@ fun AppNavigation() {
             OnboardingScreen(
                 userViewModel = userViewModel,
                 onContinue = {
-                    navController.navigate(Screen.Home.route) {
-                        popUpTo(Screen.Onboarding.route) { inclusive = true }
-                    }
+                    navController.navigate(Screen.Home.route)
                 }
             )
         }
@@ -59,7 +57,8 @@ fun AppNavigation() {
                 userViewModel = userViewModel,
                 onNavigateToLesson = { type ->
                     navController.navigate(Screen.Lesson.createRoute(type))
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 

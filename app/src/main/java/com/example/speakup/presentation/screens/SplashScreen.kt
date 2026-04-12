@@ -2,21 +2,14 @@ package com.example.speakup.presentation.screens
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.res.painterResource
-import com.example.speakup.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,32 +19,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.speakup.core.theme.CardWhite
-import com.example.speakup.core.theme.Primary
-import com.example.speakup.core.theme.PrimaryDark
+import com.example.speakup.R
 import kotlinx.coroutines.delay
 
-private val VoiceColor = Color(0xFF2AACB8)
-private val BuddyColor = Color(0xFFF5A623)
+private val BackgroundColor = Color(0xFFFFECD2)
+private val VoiceTextColor = Color(0xFF333333)
+private val BuddyTextColor = Color(0xFFFF9500)
 
 @Composable
-fun AppNameText() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text = "V", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = CardWhite, modifier = Modifier.offset(y = 2.dp))
-        Image(
-            painter = painterResource(id = R.drawable.ic_mic),
-            contentDescription = null,
-            modifier = Modifier.size(30.dp),
-            colorFilter = ColorFilter.tint(CardWhite)
+fun AppNameText(modifier: Modifier = Modifier) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = "voice",
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold,
+            color = VoiceTextColor
         )
-        Text(text = "ice", fontSize = 36.sp, fontWeight = FontWeight.Bold, color = CardWhite)
-        Text(text = "Buddy", fontSize = 36.sp, fontWeight = FontWeight.Bold, color = BuddyColor,modifier = Modifier.offset(x = 2.dp))
+        Text(
+            text = "Buddy",
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold,
+            color = BuddyTextColor
+        )
     }
 }
 
@@ -73,32 +68,21 @@ fun SplashScreen(onFinished: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Primary, PrimaryDark)
-                )
-            ),
-        contentAlignment = Alignment.Center
+            .background(BackgroundColor)
+            .alpha(alpha)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.alpha(alpha)
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_splash_logo),
-                contentDescription = null,
-                modifier = Modifier.size(100.dp)
-                    .offset(y = (20).dp)
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            AppNameText()
-            Spacer(modifier = Modifier.height(8.dp))
-//            Text(
-//                text = "영어 회화 연습",
-//                fontSize = 16.sp,
-//                color = Color.White.copy(alpha = 0.8f)
-//            )
-        }
+        Image(
+            painter = painterResource(id = R.drawable.splash_img),
+            contentDescription = null,
+            modifier = Modifier
+                .size(140.dp)
+                .align(Alignment.Center)
+        )
+        AppNameText(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 60.dp)
+        )
     }
 }
 
@@ -108,27 +92,19 @@ private fun SplashScreenPreview() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Primary, PrimaryDark)
-                )
-            ),
-        contentAlignment = Alignment.Center
+            .background(BackgroundColor)
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_splash_logo),
-                contentDescription = null,
-                modifier = Modifier
-                    .size(100.dp)
-                    .offset(y = (20).dp)
-            )
-            AppNameText()
-            Spacer(modifier = Modifier.height(8.dp))
-//            Text(
-//                fontSize = 16.sp,
-//                color = Color.White.copy(alpha = 0.8f)
-//            )
-        }
+        Image(
+            painter = painterResource(id = R.drawable.splash_img),
+            contentDescription = null,
+            modifier = Modifier
+                .size(140.dp)
+                .align(Alignment.Center)
+        )
+        AppNameText(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 60.dp)
+        )
     }
 }

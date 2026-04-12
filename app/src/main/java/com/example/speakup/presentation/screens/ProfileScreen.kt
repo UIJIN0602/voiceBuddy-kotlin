@@ -1,5 +1,6 @@
 package com.example.speakup.presentation.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,15 +83,14 @@ fun ProfileScreen(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 // Avatar circle
-                Box(
+                Image(
+                    painter = painterResource(id = user.levelImageRes),
+                    contentDescription = user.levelLabel,
                     modifier = Modifier
                         .size(80.dp)
-                        .clip(CircleShape)
-                        .background(Color(user.levelColor)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = user.levelEmoji, fontSize = 36.sp)
-                }
+                        .clip(CircleShape),
+                    contentScale = ContentScale.Crop
+                )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = user.name,

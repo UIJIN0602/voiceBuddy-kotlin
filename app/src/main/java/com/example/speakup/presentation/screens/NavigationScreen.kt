@@ -39,7 +39,8 @@ private val tabs = listOf(
 @Composable
 fun NavigationScreen(
     userViewModel: UserViewModel,
-    onNavigateToLesson: (String) -> Unit
+    onNavigateToLesson: (String) -> Unit,
+    onBack: () -> Unit = {}
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -76,6 +77,7 @@ fun NavigationScreen(
             0 -> HomeScreen(
                 userViewModel = userViewModel,
                 onNavigateToLesson = onNavigateToLesson,
+                onBack = onBack,
                 modifier = Modifier.padding(paddingValues)
             )
             1 -> LessonsScreen(
