@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.speakup.data.model.LessonResult
 import com.example.speakup.data.model.LessonType
+import com.example.speakup.presentation.screens.ConversationScreen
 import com.example.speakup.presentation.screens.LessonScreen
 import com.example.speakup.presentation.screens.NavigationScreen
 import com.example.speakup.presentation.screens.OnboardingScreen
@@ -25,6 +26,10 @@ sealed class Screen(val route: String) {
     }
     object Result : Screen("result/{score}/{total}/{xp}") {
         fun createRoute(score: Int, total: Int, xp: Int) = "result/$score/$total/$xp"
+    }
+    object Conversation : Screen("conversation?scenarioId={scenarioId}") {
+        fun createRoute(scenarioId: String? = null) =
+            if (scenarioId != null) "conversation?scenarioId=$scenarioId" else "conversation"
     }
 }
 
@@ -58,6 +63,26 @@ fun AppNavigation() {
                 onNavigateToLesson = { type ->
                     navController.navigate(Screen.Lesson.createRoute(type))
                 },
+                onNavigateToConversation = {
+                    navController.navigate(Screen.Conversation.createRoute())
+                },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = Screen.Conversation.route,
+            arguments = listOf(
+                navArgument("scenarioId") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                }
+            )
+        ) { backStackEntry ->
+            val scenarioId = backStackEntry.arguments?.getString("scenarioId")
+            ConversationScreen(
+                scenarioId = scenarioId,
                 onBack = { navController.popBackStack() }
             )
         }

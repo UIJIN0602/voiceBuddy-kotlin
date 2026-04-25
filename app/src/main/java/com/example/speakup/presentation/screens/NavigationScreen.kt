@@ -40,6 +40,7 @@ private val tabs = listOf(
 fun NavigationScreen(
     userViewModel: UserViewModel,
     onNavigateToLesson: (String) -> Unit,
+    onNavigateToConversation: () -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
@@ -77,6 +78,7 @@ fun NavigationScreen(
             0 -> HomeScreen(
                 userViewModel = userViewModel,
                 onNavigateToLesson = onNavigateToLesson,
+                onNavigateToConversation = onNavigateToConversation,
                 onBack = onBack,
                 modifier = Modifier.padding(paddingValues)
             )

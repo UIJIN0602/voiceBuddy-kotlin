@@ -26,6 +26,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.speakup.data.model.UserLevel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,7 @@ private val lessonCards = listOf(
 fun HomeScreen(
     userViewModel: UserViewModel,
     onNavigateToLesson: (String) -> Unit,
+    onNavigateToConversation: () -> Unit = {},
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -201,7 +204,20 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "오늘의 대화",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextDark,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+
+        DailySpeak(onClick = onNavigateToConversation)
+
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
@@ -227,6 +243,90 @@ private fun StatChip(
             fontWeight = FontWeight.Bold,
             color = color
         )
+    }
+}
+
+@Preview(showBackground = true, name = "HomeScreen - 초급")
+@Composable
+private fun HomeScreenPreviewBeginner() {
+    HomeScreen(
+        userViewModel = UserViewModel(),
+        onNavigateToLesson = {},
+        onBack = {}
+    )
+}
+
+@Preview(showBackground = true, name = "HomeScreen - 중급")
+@Composable
+private fun HomeScreenPreviewIntermediate() {
+    val viewModel = UserViewModel().also { vm ->
+        vm.setLevel(UserLevel.INTERMEDIATE)
+        repeat(35) { vm.addXp(1) }
+        repeat(5) { vm.incrementStreak() }
+    }
+    HomeScreen(
+        userViewModel = viewModel,
+        onNavigateToLesson = {},
+        onBack = {}
+    )
+}
+
+private val dailySpeakPhrases = listOf(
+    "How was your day today?",
+    "Can you recommend a good restaurant?",
+    "I'd like to make a reservation, please.",
+    "What do you usually do on weekends?",
+    "Could you speak more slowly, please?"
+)
+
+@Composable
+private fun DailySpeak(onClick: () -> Unit) {
+    val phrase = dailySpeakPhrases[
+        (System.currentTimeMillis() / 86_400_000 % dailySpeakPhrases.size).toInt()
+    ]
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFFF3F0FF))
+            .clickable(onClick = onClick)
+            .padding(20.dp)
+    ) {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(text = "🎙️", fontSize = 28.sp)
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = "오늘의 문장",
+                    fontSize = 13.sp,
+                    color = Color(0xFF7C3AED),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = "\"$phrase\"",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF1F1F1F)
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0xFF7C3AED))
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = "말하기 시작  ▶",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+            }
+        }
     }
 }
 
@@ -263,5 +363,6 @@ private fun LessonCard(
             }
             Text(text = "▶", fontSize = 20.sp, color = Color.White)
         }
+
     }
 }
